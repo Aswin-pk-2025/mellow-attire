@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 60 3% 6%; /* #111110 */
+    --muted: 43 33% 95%; /* #F7F4ED ivory */
+    --muted-foreground: 40 6% 40%;
+    --card: 0 0% 100%;
+    --card-foreground: 60 3% 6%;
+    --border: 40 33% 87%; /* #E8E0D3 beige */
+    --input: 40 33% 87%;
+    --primary: 60 3% 6%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 36 40% 54%; /* #B8935A champagne gold */
+    --accent-foreground: 0 0% 100%;
+    --ring: 36 40% 54%;
+    --radius: 0.25rem;
+  }
+
+  .dark {
+    --background: 60 3% 6%; /* #111110 */
+    --foreground: 43 33% 95%; /* #F7F4ED */
+    --muted: 60 5% 11%;
+    --muted-foreground: 40 8% 63%;
+    --card: 60 5% 10%;
+    --card-foreground: 43 33% 95%;
+    --border: 50 5% 18%;
+    --input: 50 5% 18%;
+    --primary: 43 33% 95%;
+    --primary-foreground: 60 3% 6%;
+    --accent: 39 47% 61%; /* #CBA96B lighter gold for dark bg */
+    --accent-foreground: 60 3% 6%;
+    --ring: 39 47% 61%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-fredoka), var(--font-poppins), system-ui, -apple-system, sans-serif;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.25);
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-[1400px] px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-luxe text-muted-foreground;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-500 after:ease-luxe hover:after:w-full;
+  }
+}
+
+/* Smooth scrolling + minimal, luxe scrollbar */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}
