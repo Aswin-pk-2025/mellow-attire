@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { SearchOverlay } from "./search-overlay";
 import { useCart } from "@/store/cart";
 import { useWishlist } from "@/store/wishlist";
 import { cn } from "@/lib/utils";
@@ -26,7 +25,6 @@ function useMounted() {
 }
 
 export function SiteHeader() {
-  const [searchOpen, setSearchOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const mounted = useMounted();
@@ -59,76 +57,46 @@ export function SiteHeader() {
             : "border-transparent bg-background",
         )}
       >
-        <div className="container-luxe flex h-20 items-center justify-between gap-4">
-          {/* Left: mobile menu + nav */}
-          <div className="flex flex-1 items-center gap-6">
+        <div className="container-luxe flex h-24 items-center justify-between gap-4">
+          {/* Left: mobile menu + logo */}
+          <div className="flex items-center gap-2">
             <button
-              className="lg:hidden"
+              className="-ml-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-gold/10 hover:text-gold lg:hidden"
               aria-label="Open menu"
               onClick={() => setMenuOpen(true)}
             >
               <Menu size={22} />
             </button>
-            <nav className="hidden items-center gap-6 lg:flex">
-              {NAV.slice(0, 4).map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="link-underline text-xs uppercase tracking-luxe text-foreground/80 hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+            <Logo />
           </div>
 
-          {/* Center: logo */}
-          <Logo compact />
+          {/* Center: nav */}
+          <nav className="hidden items-center gap-7 lg:flex">
+            {NAV.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="link-underline text-xs uppercase tracking-luxe text-foreground/80 hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
           {/* Right: actions */}
-          <div className="flex flex-1 items-center justify-end gap-1 md:gap-2">
-            <nav className="mr-2 hidden items-center gap-6 lg:flex">
-              {NAV.slice(4).map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="link-underline text-xs uppercase tracking-luxe text-foreground/80 hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <button
-              aria-label="Search"
-              onClick={() => setSearchOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:text-gold"
-            >
-              <Search size={18} />
-            </button>
+          <div className="flex items-center gap-1.5">
             <ThemeToggle />
-            <Link
-              href="/account"
-              aria-label="Account"
-              className="hidden h-9 w-9 items-center justify-center rounded-md hover:text-gold md:inline-flex"
-            >
-              <User size={18} />
-            </Link>
-            <Link
-              href="/wishlist"
-              aria-label="Wishlist"
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-md hover:text-gold"
-            >
-              <Heart size={18} />
+            <IconLink href="/account" label="Account" className="hidden md:inline-flex">
+              <User size={19} strokeWidth={1.6} />
+            </IconLink>
+            <IconLink href="/wishlist" label="Wishlist">
+              <Heart size={19} strokeWidth={1.6} />
               {mounted && wishCount > 0 && <Count>{wishCount}</Count>}
-            </Link>
-            <Link
-              href="/cart"
-              aria-label="Cart"
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-md hover:text-gold"
-            >
-              <ShoppingBag size={18} />
+            </IconLink>
+            <IconLink href="/cart" label="Cart">
+              <ShoppingBag size={19} strokeWidth={1.6} />
               {mounted && cartCount > 0 && <Count>{cartCount}</Count>}
-            </Link>
+            </IconLink>
           </div>
         </div>
       </header>
@@ -142,8 +110,12 @@ export function SiteHeader() {
           />
           <div className="absolute left-0 top-0 h-full w-4/5 max-w-sm bg-background p-6 shadow-lift">
             <div className="mb-8 flex items-center justify-between">
-              <Logo compact />
-              <button aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+              <Logo />
+              <button
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-gold/10 hover:text-gold"
+                aria-label="Close menu"
+                onClick={() => setMenuOpen(false)}
+              >
                 <X size={22} />
               </button>
             </div>
@@ -169,15 +141,38 @@ export function SiteHeader() {
           </div>
         </div>
       )}
-
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
+  );
+}
+
+function IconLink({
+  href,
+  label,
+  className,
+  children,
+}: {
+  href: string;
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      className={cn(
+        "relative inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground/70 transition-all duration-200 hover:bg-gold/10 hover:text-gold active:scale-95",
+        className,
+      )}
+    >
+      {children}
+    </Link>
   );
 }
 
 function Count({ children }: { children: React.ReactNode }) {
   return (
-    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-white">
+    <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-medium text-white ring-2 ring-background">
       {children}
     </span>
   );

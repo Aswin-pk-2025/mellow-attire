@@ -1,49 +1,43 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Text-based recreation of the Mellow Attire mark — a gold "MA" monogram over
- * a serif wordmark. Swap the monogram for the official transparent PNG/SVG
- * (mellow_og_logo_transaprent.png) when assets are added to /public.
+ * Official Mellow Attire mark — the gold "MA" monogram over the serif wordmark
+ * and "Wear Beyond Trends" tagline. Served from /public/logo.
  */
+const LOGO_SRC = "/logo/mellow_og_logo_transaprent.png";
+const LOGO_WIDTH = 1341;
+const LOGO_HEIGHT = 965;
+
 export function Logo({
   className,
   showTagline = false,
   compact = false,
 }: {
   className?: string;
+  /** Kept for API compatibility — the official mark already includes the tagline. */
   showTagline?: boolean;
   compact?: boolean;
 }) {
+  const height = compact ? 40 : showTagline ? 88 : 64;
+  const width = Math.round((height * LOGO_WIDTH) / LOGO_HEIGHT);
+
   return (
     <Link
       href="/"
       aria-label="Mellow Attire — home"
-      className={cn("group inline-flex flex-col items-center leading-none", className)}
+      className={cn("group inline-flex items-center leading-none", className)}
     >
-      <span
-        className="font-serif text-gold"
-        style={{
-          fontSize: compact ? "1.6rem" : "2rem",
-          letterSpacing: "-0.15em",
-        }}
-        aria-hidden
-      >
-        M<span className="-ml-1">A</span>
-      </span>
-      <span
-        className={cn(
-          "font-serif uppercase text-foreground",
-          compact ? "text-[0.6rem] tracking-[0.3em]" : "text-xs tracking-[0.35em]",
-        )}
-      >
-        Mellow&nbsp;Attire
-      </span>
-      {showTagline && (
-        <span className="mt-1 text-[0.55rem] uppercase tracking-[0.35em] text-muted-foreground">
-          Wear Beyond Trends
-        </span>
-      )}
+      <Image
+        src={LOGO_SRC}
+        alt="Mellow Attire — Wear Beyond Trends"
+        width={width}
+        height={height}
+        priority
+        className="h-auto w-auto object-contain"
+        style={{ height, width }}
+      />
     </Link>
   );
 }
